@@ -1,0 +1,9 @@
+# Robots.txt for cleitonfernandes.com.br
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://cleitonfernandes.com.br/sitemap.xml
+
+# No disallow - site público para indexação completa
+# Knowledge Panel e schema.org Person precisam de acesso total

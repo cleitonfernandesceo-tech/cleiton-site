@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cleiton Fernandes — Especialista em áudio premium (JBL, Bose, Bang & Olufsen, Harman Kardon) há +10 anos. CEO da Renovar Tech, mentor de CEOs, criador do curso Especialistas em Boombox. Quase 10 mil clientes atendidos desde 2016.">
+  <title>Cleiton Fernandes | Especialista em Áudio Premium & Mentor de CEOs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --preto: #1a1a1a;
+      --amarelo: #FFD600;
+      --vermelho: #E53935;
+      --branco: #ffffff;
+      --cinza-claro: #f5f5f5;
+      --cinza-medio: #666666;
+      --cinza-escuro: #333333;
+    }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: var(--preto); background: var(--branco); }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+    header { padding: 3rem 0 2rem; text-align: center; }
+    .badge { display: inline-block; background: var(--amarelo); color: var(--preto); padding: 0.5rem 1rem; border-radius: 999px; font-size: 0.875rem; font-weight: 700; font-family: 'Oswald', sans-serif; margin-bottom: 1.5rem; letter-spacing: 0.05em; }
+    h1 { font-family: 'Oswald', sans-serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; color: var(--preto); margin-bottom: 0.75rem; line-height: 1.2; }
+    .subtitle { font-family: 'Fraunces', serif; font-size: clamp(1.125rem, 2.5vw, 1.375rem); color: var(--cinza-medio); margin-bottom: 2rem; font-weight: 400; }
+    .cta-group { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .cta-button { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--preto); color: var(--branco); padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1rem; transition: background 0.2s, transform 0.1s; font-family: 'Oswald', sans-serif; }
+    .cta-button:hover { background: var(--cinza-escuro); transform: translateY(-1px); }
+    .cta-button.secondary { background: transparent; border: 2px solid var(--preto); color: var(--preto); }
+    .cta-button.secondary:hover { background: var(--preto); color: var(--branco); }
+    .trust { display: flex; justify-content: center; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap; color: var(--cinza-medio); font-size: 0.875rem; }
+    .trust-item { display: flex; align-items: center; gap: 0.375rem; }
+    main { display: grid; gap: 2rem; }
+    section { background: var(--branco); border-radius: 16px; padding: 2.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid #eee; }
+    h2 { font-family: 'Oswald', sans-serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; color: var(--preto); margin-bottom: 1.5rem; position: relative; padding-bottom: 0.75rem; }
+    h2::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--amarelo); border-radius: 2px; }
+    h3 { font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 700; color: var(--preto); margin: 1.5rem 0 0.75rem; }
+    p { color: var(--cinza-escuro); margin-bottom: 1rem; }
+    .bio p:last-child { margin-bottom: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .card { background: var(--cinza-claro); border-radius: 12px; padding: 1.5rem; transition: transform 0.2s, box-shadow 0.2s; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .card-icon { width: 48px; height: 48px; background: var(--amarelo); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 1.5rem; }
+    .card h3 { font-size: 1.125rem; margin-top: 0; }
+    .card p { font-size: 0.9375rem; color: var(--cinza-medio); margin-bottom: 0; }
+    .numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; text-align: center; }
+    .number { padding: 1rem; }
+    .number-value { font-family: 'Oswald', sans-serif; font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 700; color: var(--preto); line-height: 1; }
+    .number-label { font-family: 'Fraunces', serif; font-size: 1rem; color: var(--cinza-medio); margin-top: 0.5rem; }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .media-item { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: var(--cinza-claro); border-radius: 10px; text-decoration: none; color: inherit; transition: background 0.2s; }
+    .media-item:hover { background: #eee; }
+    .media-icon { width: 48px; height: 48px; background: var(--preto); color: var(--branco); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+    .media-info { display: flex; flex-direction: column; }
+    .media-title { font-weight: 600; color: var(--preto); }
+    .media-meta { font-size: 0.875rem; color: var(--cinza-medio); }
+    .social-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .social-link { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: var(--cinza-claro); border-radius: 12px; color: var(--preto); text-decoration: none; font-size: 1.25rem; transition: background 0.2s, color 0.2s; }
+    .social-link:hover { background: var(--preto); color: var(--branco); }
+    footer { text-align: center; padding: 3rem 0; color: var(--cinza-medio); font-size: 0.875rem; border-top: 1px solid #eee; margin-top: 2rem; }
+    footer a { color: var(--preto); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+    .photo-wrapper { width: 160px; height: 160px; border-radius: 50%; overflow: hidden; margin: 0 auto 1.5rem; border: 4px solid var(--amarelo); box-shadow: 0 4px 20px rgba(255, 214, 0, 0.3); }
+    .photo-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, var(--amarelo), var(--vermelho)); display: flex; align-items: center; justify-content: center; color: var(--preto); font-family: 'Oswald', sans-serif; font-size: 3rem; font-weight: 700; }
+    @media (max-width: 600px) {
+      section { padding: 1.5rem; }
+      .trust { gap: 1rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Cleiton Fernandes",
+    "alternateName": "Cleiton CEO",
+    "url": "https://cleitonfernandes.com.br",
+    "image": "https://cleitonfernandes.com.br/foto-cleiton.jpg",
+    "sameAs": [
+      "https://instagram.com/cleiton.ceo",
+      "https://instagram.com/cleiton_mentor_de_ceo",
+      "https://linkedin.com/in/cleitonfernandes",
+      "https://github.com/cleitonfernandesceo-tech",
+      "https://youtube.com/@cleitonfernandes"
+    ],
+    "jobTitle": "CEO e Fundador",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Renovar Tech Ltda",
+      "url": "https://renovar.tech"
+    },
+    "knowsAbout": [
+      "Assistência técnica de áudio premium",
+      "Conserto de JBL, Bose, Bang & Olufsen, Harman Kardon",
+      "Mentoria de negócios para CEOs",
+      "Curso Especialistas em Boombox",
+      "Gestão de assistência técnica especializada"
+    ],
+    "description": "Especialista em áudio premium há +10 anos. CEO da Renovar Tech, mentor de CEOs no Instagram, criador do curso Especialistas em Boombox. Quase 10 mil clientes atendidos desde 2016.",
+    "alumniOf": {
+      "@type": "EducationalOrganization",
+      "name": "Universidade Federal de Minas Gerais"
+    },
+    "award": "Top rated assistência especializada BH",
+    "hasCredential": "Certificações técnicas JBL/Bose/B&O/HK"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "url": "https://cleitonfernandes.com.br",
+    "name": "Cleiton Fernandes",
+    "author": {
+      "@type": "Person",
+      "name": "Cleiton Fernandes"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Cleiton Fernandes"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="photo-wrapper">
+        <div class="photo-placeholder" id="photo-placeholder">CF</div>
+      </div>
+      <span class="badge">Especialista em Áudio Premium + Mentor de CEOs</span>
+      <h1>Cleiton Fernandes</h1>
+      <p class="subtitle">Restaurando o som como o artista imaginou. Ensinando donos de assistência a crescerem com técnica, ética e autoridade.</p>
+      <div class="cta-group">
+        <a href="https://wa.me/5531999999999?text=Ol%C3%A1%20Cleiton%2C%20gostaria%20de%20conversar%20sobre%20mentoria%20ou%20parceria." class="cta-button" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a href="https://instagram.com/cleiton.ceo" class="cta-button secondary" target="_blank" rel="noopener">Ver Instagram</a>
+      </div>
+      <div class="trust">
+        <div class="trust-item">⏱ +10 anos de oficina</div>
+        <div class="trust-item">👥 Quase 10 mil clientes</div>
+        <div class="trust-item">🎓 4 turmas de mentoria</div>
+        <div class="trust-item">🔧 Peça original sempre</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="bio" aria-labelledby="bio-title">
+        <h2 id="bio-title">Quem sou</h2>
+        <p>Sou especialista em áudio premium há mais de 10 anos. Fundei a <strong>Renovar Tech</strong> em Belo Horizonte — assistência especializada exclusivamente em JBL, Bose, Bang & Olufsen e Harman Kardon. Atendi quase 10 mil clientes desde 2016 com laudo fotográfico, peça original e garantia de 90 dias no reparo.</p>
+        <p>Além da oficina, sou mentor de CEOs e donos de assistência técnica no Instagram (<a href="https://instagram.com/cleiton.ceo" target="_blank" rel="noopener">@cleiton.ceo</a> e <a href="https://instagram.com/cleiton_mentor_de_ceo" target="_blank" rel="noopener">@cleiton_mentor_de_ceo</a>). Criei o curso <strong>"Especialistas em Boombox"</strong> na Hotmart, onde ensino conserto real de JBL Boombox — alunos consertam, não só assistem.</p>
+        <p>Minha promessa: <em>"Seu equipamento volta a tocar como no primeiro dia — ou você sabe exatamente por que não volta."</em> Sem promessa de prazo. Com laudo técnico, peça original e garantia no que foi feito.</p>
+      </section>
+
+      <section aria-labelledby="especialidades-title">
+        <h2 id="especialidades-title">Especialidades</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="card-icon">🔊</div>
+            <h3>JBL — Boombox, Charge, Xtreme, Flip</h3>
+            <p>Troca de bateria, placa, driver, conector. Peça original. Laudo fotográfico. Garantia 90 dias.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🎵</div>
+            <h3>Bose — SoundLink, Home Speaker, SoundTouch</h3>
+            <p>Diagnóstico preciso, reparo com peça original, teste final com áudio de referência.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🎧</div>
+            <h3>Bang & Olufsen — Beosound, Beolit, Beoplay</h3>
+            <p>Especialização rara no Brasil. Fonte, amplificador, conectividade, peça original Dinamarca.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🔈</div>
+            <h3>Harman Kardon — Onyx, Citation, Aura</h3>
+            <p>Reparo de placa, Wi-Fi/Bluetooth, driver, fonte. Oficina aberta: cliente vê o equipamento.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📚</div>
+            <h3>Curso Especialistas em Boombox</h3>
+            <p>R$ 297. Conserto real de JBL Boombox. Garantia 7 dias. Alunos consertam, não só assistem.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🎯</div>
+            <h3>Mentoria Boombox para Donos de Assistência</h3>
+            <p>4 turmas realizadas. Gestão, precificação, marketing, contratação. Para quem quer viver da técnica.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="conquistas-title">
+        <h2 id="conquistas-title">Conquistas & Números</h2>
+        <div class="numbers">
+          <div class="number">
+            <div class="number-value">+10<br><small style="font-size: 1rem; font-family: inherit; font-weight: 400;">anos</small></div>
+            <div class="number-label">Especialização em áudio premium</div>
+          </div>
+          <div class="number">
+            <div class="number-value">~10<br><small style="font-size: 1rem; font-family: inherit; font-weight: 400;">mil</small></div>
+            <div class="number-label">Clientes atendidos desde 2016</div>
+          </div>
+          <div class="number">
+            <div class="number-value">4</div>
+            <div class="number-label">Turmas de Mentoria Boombox</div>
+          </div>
+          <div class="number">
+            <div class="number-value">3</div>
+            <div class="number-label">Pessoas na equipe (loja BH)</div>
+          </div>
+        </div>
+        <p style="margin-top: 1.5rem; font-size: 0.875rem; color: var(--cinza-medio); text-align: center;">Origem: CRM Renovar Tech, Hotmart, registros internos. Números auditáveis.</p>
+      </section>
+
+      <section aria-labelledby="midia-title">
+        <h2 id="midia-title">Mídia & Entrevistas</h2>
+        <div class="media-grid">
+          <a href="https://instagram.com/cleiton.ceo" class="media-item" target="_blank" rel="noopener">
+            <span class="media-icon">📱</span>
+            <div class="media-info">
+              <span class="media-title">Instagram @cleiton.ceo</span>
+              <span class="media-meta">Mentoria, bastidor, autoridade técnica — +X mil seguidores</span>
+            </div>
+          </a>
+          <a href="https://instagram.com/cleiton_mentor_de_ceo" class="media-item" target="_blank" rel="noopener">
+            <span class="media-icon">🎯</span>
+            <div class="media-info">
+              <span class="media-title">Instagram @cleiton_mentor_de_ceo</span>
+              <span class="media-meta">Conteúdo para CEOs e donos de negócio</span>
+            </div>
+          </a>
+          <a href="https://youtube.com/@cleitonfernandes" class="media-item" target="_blank" rel="noopener">
+            <span class="media-icon">▶️</span>
+            <div class="media-info">
+              <span class="media-title">YouTube Cleiton Fernandes</span>
+              <span class="media-meta">Aulas técnicas, laudos, testes finais</span>
+            </div>
+          </a>
+          <a href="https://github.com/cleitonfernandesceo-tech" class="media-item" target="_blank" rel="noopener">
+            <span class="media-icon">💻</span>
+            <div class="media-info">
+              <span class="media-title">GitHub cleitonfernandesceo-tech</span>
+              <span class="media-meta">CRM, automações, projetos open source</span>
+            </div>
+          </a>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--cinza-medio);">Novas entrevistas e citações serão adicionadas conforme publicadas. <strong>Não compro mídia nem destaque pago.</strong></p>
+      </section>
+
+      <section aria-labelledby="projetos-title">
+        <h2 id="projetos-title">Projetos Principais</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Renovar Tech</h3>
+            <p>Assistência especializada JBL/Bose/B&O/HK. Loja física BH Savassi. CRM+PDV próprio, WhatsApp Business, NF-e automática.</p>
+          </article>
+          <article class="card">
+            <h3>Curso Boombox (Hotmart)</h3>
+            <p>Produto digital R$ 297. Ensino conserto real. Garantia 7 dias. Alunos abrem/expandem assistências.</p>
+          </article>
+          <article class="card">
+            <h3>Mentoria Boombox</h3>
+            <p>Programa para donos de assistência. Gestão, precificação, marketing, equipe. 4 turmas realizadas.</p>
+          </article>
+          <article class="card">
+            <h3>Bancada Renovar</h3>
+            <p>Assinatura PT/EN/ES para técnicos. Guias de reparo, banco de defeitos, comunidade.</p>
+          </article>
+          <article class="card">
+            <h3>Produtos Digitais / Livros</h3>
+            <p>Kit Assistência R$ 97, livros "Tempo e Dinheiro", loja Renovar Pro pronta para lançar.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>Cleiton Fernandes</strong> — CEO & Fundador, Renovar Tech Ltda</p>
+      <p>Belo Horizonte / MG — Brasil</p>
+      <div class="social-links">
+        <a href="https://instagram.com/cleiton.ceo" target="_blank" rel="noopener" aria-label="Instagram @cleiton.ceo">📷</a>
+        <a href="https://instagram.com/cleiton_mentor_de_ceo" target="_blank" rel="noopener" aria-label="Instagram @cleiton_mentor_de_ceo">🎯</a>
+        <a href="https://linkedin.com/in/cleitonfernandes" target="_blank" rel="noopener" aria-label="LinkedIn">💼</a>
+        <a href="https://github.com/cleitonfernandesceo-tech" target="_blank" rel="noopener" aria-label="GitHub">💻</a>
+        <a href="https://youtube.com/@cleitonfernandes" target="_blank" rel="noopener" aria-label="YouTube">▶️</a>
+      </div>
+      <p style="margin-top: 1rem;">CNPJ da empresa: 00.000.000/0000-00 | <a href="https://renovar.tech" target="_blank" rel="noopener">renovar.tech</a></p>
+    </footer>
+  </div>
+  <script>
+    // Placeholder para foto real - substituir por foto-cleiton.jpg quando disponível
+    const placeholder = document.getElementById('photo-placeholder');
+    if (placeholder) {
+      placeholder.style.cursor = 'pointer';
+      placeholder.title = 'Substituir por foto-cleiton.jpg (400x400px mínimo)';
+    }
+  </script>
+</body>
+</html>
