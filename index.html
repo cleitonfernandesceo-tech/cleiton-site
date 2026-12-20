@@ -65,6 +65,26 @@
     .photo-wrapper { width: 160px; height: 160px; border-radius: 50%; overflow: hidden; margin: 0 auto 1.5rem; border: 4px solid var(--amarelo); box-shadow: 0 4px 20px rgba(255, 214, 0, 0.3); }
     .photo-wrapper img { width: 100%; height: 100%; object-fit: cover; }
     .photo-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, var(--amarelo), var(--vermelho)); display: flex; align-items: center; justify-content: center; color: var(--preto); font-family: 'Oswald', sans-serif; font-size: 3rem; font-weight: 700; }
+
+    /* efeito 3D cinema - 20/12/2026, pedido do dono (Cleiton), NAO DESFAZER sem perguntar */
+    .fx3d body { overflow-x: clip; }
+    .fx3d main { perspective: 1000px; }
+    .fx3d header { position: relative; perspective: 900px; }
+    .fx3d header::before, .fx3d header::after { content: ''; position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; will-change: transform; }
+    .fx3d header::before { width: 320px; height: 320px; left: 0; top: 10px; background: radial-gradient(circle, rgba(255,214,0,.35), transparent 70%); transform: translate3d(0, calc(var(--sy, 0) * -0.25px), 0); }
+    .fx3d header::after { width: 280px; height: 280px; right: 0; top: 140px; background: radial-gradient(circle, rgba(229,57,53,.22), transparent 70%); transform: translate3d(0, calc(var(--sy, 0) * -0.5px), 0); }
+    .fx3d header .photo-wrapper { transform: translate3d(0, calc(var(--sy, 0) * 0.12px), 0); will-change: transform; }
+    .fx3d header > * { animation: fx3d-entra 0.9s cubic-bezier(.2,.7,.2,1) both; }
+    .fx3d header > *:nth-child(2) { animation-delay: .08s; } .fx3d header > *:nth-child(3) { animation-delay: .16s; }
+    .fx3d header > *:nth-child(4) { animation-delay: .24s; } .fx3d header > *:nth-child(5) { animation-delay: .32s; }
+    .fx3d header > *:nth-child(6) { animation-delay: .4s; }
+    @keyframes fx3d-entra { from { opacity: 0; transform: perspective(900px) translateZ(-120px) rotateX(10deg); } to { opacity: 1; transform: none; } }
+    .fx3d [data-fx-sec] { opacity: 0; transform: perspective(1000px) translate3d(0, 28px, -80px) rotateX(6deg); transform-origin: 50% 100%; transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); will-change: transform, opacity; }
+    .fx3d [data-fx-sec].fx-visto { opacity: 1; transform: none; will-change: auto; }
+    .fx3d [data-fx-tilt] { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0); transition: transform .15s ease-out, box-shadow .2s; }
+    .fx3d [data-fx-tilt].fx-solto { transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .2s; }
+    .fx3d .card[data-fx-tilt] { box-shadow: 0 6px 18px rgba(0,0,0,.07); }
+    @media (prefers-reduced-motion: reduce) { .fx3d * { animation: none !important; transition: none !important; } }
     @media (max-width: 600px) {
       section { padding: 1.5rem; }
       .trust { gap: 1rem; }
@@ -300,6 +320,35 @@
       placeholder.style.cursor = 'pointer';
       placeholder.title = 'Substituir por foto-cleiton.jpg (400x400px mínimo)';
     }
+  </script>
+  <script>
+    /* efeito 3D cinema - 20/12/2026, pedido do dono (Cleiton), NAO DESFAZER sem perguntar */
+    (function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var de = document.documentElement; de.classList.add('fx3d');
+      var secs = document.querySelectorAll('main > section');
+      secs.forEach(function (el) { el.setAttribute('data-fx-sec', ''); });
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('fx-visto'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+        secs.forEach(function (el) { io.observe(el); });
+      } else secs.forEach(function (el) { el.classList.add('fx-visto'); });
+      var tick = false;
+      addEventListener('scroll', function () {
+        if (tick || scrollY > 900) return; tick = true;
+        requestAnimationFrame(function () { de.style.setProperty('--sy', scrollY); tick = false; });
+      }, { passive: true });
+      document.querySelectorAll('.card, .number, .media-item').forEach(function (el) {
+        el.setAttribute('data-fx-tilt', '');
+        var raf = 0;
+        function mover(e) {
+          var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(function () { el.classList.remove('fx-solto'); el.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg'); });
+        }
+        function soltar() { cancelAnimationFrame(raf); el.classList.add('fx-solto'); el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); }
+        el.addEventListener('pointermove', mover); el.addEventListener('pointerleave', soltar); el.addEventListener('pointercancel', soltar); el.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') soltar(); });
+      });
+    })();
   </script>
 </body>
 </html>
